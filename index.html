@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitin Gupta — Director of Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #0d1426;
+    --surface2: #111929;
+    --gold: #4f8ef7;
+    --gold-light: #7aaff9;
+    --gold-dim: rgba(79,142,247,0.15);
+    --gold-glow: rgba(79,142,247,0.06);
+    --white: #e8edf8;
+    --white-dim: rgba(232,237,248,0.6);
+    --white-faint: rgba(232,237,248,0.10);
+    --accent: #64b5f6;
+    --accent-dim: rgba(100,181,246,0.15);
+    --border: rgba(79,142,247,0.22);
+    --border-subtle: rgba(232,237,248,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 56px;
+    height: 66px;
+    background: rgba(10,15,30,0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(79,142,247,0.12);
+  }
+  .nav-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-name em {
+    color: var(--gold);
+    font-style: normal;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(232,237,248,0.6);
+    text-decoration: none;
+    padding: 6px 13px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0;
+  }
+  .nav-links a:hover { color: var(--white); background: rgba(79,142,247,0.1); }
+
+  /* NAV LINKEDIN pill */
+  .nav-linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 20px;
+    background: #0a66c2;
+    color: #fff !important;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: all 0.25s;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+  .nav-linkedin:hover { background: #0856a8 !important; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(10,102,194,0.4); }
+  .nav-linkedin svg { flex-shrink: 0; }
+
+  /* HERO — centred */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 110px 60px 80px;
+    text-align: center;
+  }
+  .hero-left {
+    display: contents;
+  }
+  .hero-right {
+    display: none;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+  }
+  .orb1 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(79,142,247,0.1), transparent); top: -200px; right: -200px; }
+  .orb2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(30,80,180,0.12), transparent); bottom: -100px; left: -150px; }
+  .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(79,142,247,0.06), transparent); top: 30%; left: 35%; }
+
+  /* ── Profile photo — centred glowing circle ── */
+  .profile-wrapper {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    margin: 0 auto 28px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeIn 1s 0.2s forwards;
+    flex-shrink: 0;
+  }
+  /* spinning conic gradient ring */
+  .profile-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #4f8ef7 0%, #7aaff9 30%, #64b5f6 60%, #4f8ef7 100%);
+    animation: spinRing 8s linear infinite;
+    z-index: 0;
+  }
+  @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  /* white gap between ring and photo */
+  .profile-ring-gap {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: var(--bg);
+    z-index: 1;
+  }
+  .profile-frame  { display: none; }
+  .profile-frame2 { display: none; }
+
+  .profile-photo-container {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--surface2);
+    z-index: 2;
+  }
+  .profile-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #0d1a30 0%, #111929 100%);
+    position: relative;
+  }
+  .profile-photo-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 40% 35%, rgba(79,142,247,0.15) 0%, transparent 65%);
+  }
+  .profile-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 600;
+    color: var(--gold);
+    opacity: 0.75;
+    line-height: 1;
+    position: relative; z-index: 1;
+  }
+  .profile-add-photo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+    margin-top: 6px; opacity: 0.4;
+  }
+  .profile-photo-container img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  /* floating status chip */
+  .profile-badge {
+    position: absolute;
+    bottom: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--bg);
+    padding: 6px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    white-space: nowrap;
+    z-index: 4;
+    box-shadow: 0 4px 20px rgba(79,142,247,0.3);
+  }
+  .years-badge { display: none; }
+
+  /* hero text */
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.45s forwards;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--gold); opacity: 0.5;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 5.5vw, 76px);
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+    position: relative; z-index: 2;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+  .hero-name br { display: none; }
+
+  .hero-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--white-dim);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.75s forwards;
+    position: relative; z-index: 2;
+  }
+  .hero-thought {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--white-dim);
+    max-width: 580px;
+    margin: 0 auto 36px;
+    padding: 20px 28px;
+    border-left: none;
+    border: 1px solid var(--border-subtle);
+    background: rgba(13,20,38,0.6);
+    position: relative; z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.05s forwards;
+    position: relative; z-index: 2;
+  }
+  .btn-primary {
+    padding: 13px 30px;
+    background: var(--gold);
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 13px 30px;
+    border: 1px solid var(--border);
+    color: var(--white-dim);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* LINKEDIN BUTTON (hero + about) */
+  .btn-linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 26px;
+    background: transparent;
+    border: 1.5px solid rgba(10,102,194,0.6);
+    color: #6eb3f5;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+  .btn-linkedin:hover { border-color: #0a66c2; color: #fff; background: rgba(10,102,194,0.15); transform: translateY(-2px); }
+  .btn-linkedin svg { flex-shrink: 0; }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .scroll-indicator span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* SECTIONS COMMON */
+  section {
+    padding: 120px 60px;
+    position: relative;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 60px;
+  }
+  .section-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-text p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--white-dim);
+    margin-bottom: 24px;
+  }
+  .about-text p strong {
+    color: var(--white);
+    font-weight: 400;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+  .stat-item {
+    background: var(--surface2);
+    padding: 32px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .stat-item:hover { background: var(--surface); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+
+  /* THOUGHT / PHILOSOPHY */
+  #philosophy {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  #philosophy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(79,142,247,0.04) 0%, transparent 70%);
+  }
+  .philosophy-quote {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 40px;
+  }
+  .philosophy-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .philosophy-author {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* SKILLS */
+  #skills {
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-card {
+    border: 1px solid var(--border-subtle);
+    padding: 36px 32px;
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    group: true;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .skill-card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+  .skill-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .skill-desc {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--white-dim);
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    background: var(--gold-glow);
+  }
+
+  /* TECH STACK BANDS */
+  .tech-stack-section {
+    margin-top: 72px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 56px;
+  }
+  .tech-stack-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .tech-stack-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .tech-bands {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .tech-band {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .tech-band-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    min-width: 160px;
+    padding-top: 6px;
+    opacity: 0.6;
+  }
+  .tech-band-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tech-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--border-subtle);
+    color: var(--white-dim);
+    background: var(--surface2);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .tech-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-glow);
+  }
+  .tech-pill.highlight-pill {
+    border-color: var(--gold-dim);
+    color: var(--gold);
+    background: var(--gold-glow);
+  }
+
+  /* ABOUT SECTION ENHANCEMENTS */
+  .about-linkedin-block {
+    margin-top: 48px;
+    padding: 28px 32px;
+    border: 1px solid rgba(10,102,194,0.2);
+    background: rgba(10,102,194,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .about-linkedin-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    line-height: 1.8;
+  }
+  .about-linkedin-text strong {
+    display: block;
+    color: #7ab8f5;
+    font-size: 13px;
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+    background: var(--bg);
+  }
+  .exp-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(79,142,247,0.1));
+  }
+  .exp-item {
+    position: relative;
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-dot {
+    position: absolute;
+    left: -47px;
+    top: 4px;
+    width: 14px; height: 14px;
+    border: 2px solid var(--gold);
+    background: var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 16px rgba(79,142,247,0.3);
+  }
+  .exp-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .exp-company {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .exp-desc {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--white-dim);
+    max-width: 680px;
+  }
+  .exp-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .exp-highlight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    padding: 5px 12px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .current-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 4px 12px;
+    border: 1px solid var(--gold);
+    margin-left: 12px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;
+  }
+  .current-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* PROJECTS / BUILT */
+  #projects {
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .project-card {
+    border: 1px solid var(--border-subtle);
+    padding: 40px;
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(79,142,247,0.05), transparent);
+    pointer-events: none;
+  }
+  .project-card:hover {
+    border-color: rgba(79,142,247,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.12;
+    position: absolute;
+    top: 20px; right: 28px;
+    line-height: 1;
+  }
+  .project-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .project-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .project-desc {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--white-dim);
+    margin-bottom: 20px;
+  }
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .project-tech span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    background: var(--white-faint);
+    color: var(--white-dim);
+    text-transform: uppercase;
+  }
+
+  /* TECH VIEW */
+  #techview {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+  #techview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 70% at 80% 50%, rgba(30,80,180,0.08) 0%, transparent 70%);
+  }
+  .techview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .techview-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .pillar {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface);
+    transition: all 0.3s;
+  }
+  .pillar:hover {
+    border-color: var(--border);
+    background: var(--surface2);
+  }
+  .pillar-icon {
+    font-size: 24px;
+    min-width: 40px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+  }
+  .pillar-content {}
+  .pillar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .pillar-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--white-dim);
+  }
+  .techview-manifesto {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--white-dim);
+  }
+  .techview-manifesto strong {
+    color: var(--white);
+    font-weight: 400;
+  }
+  .techview-manifesto .highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .footer-brand span {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  .footer-connect {
+    text-align: center;
+  }
+  .footer-connect p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-bottom: 16px;
+  }
+  .footer-email {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    transition: all 0.3s;
+  }
+  .footer-email:hover { color: var(--gold); border-color: var(--gold); }
+  .footer-copy {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--white-dim);
+    line-height: 1.8;
+    opacity: 0.5;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* FLOATING LABEL */
+  .floating-label {
+    position: fixed;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(79,142,247,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .nav-dot:hover, .nav-dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 8px rgba(79,142,247,0.4);
+  }
+
+  /* MARQUEE STRIP */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-inner span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bg);
+    margin: 0 32px;
+  }
+  .marquee-inner span.dot {
+    margin: 0;
+    opacity: 0.4;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    .nav-links { gap: 24px; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 30px 40px; }
+    .hero-right { padding: 20px 30px 60px; }
+    .profile-wrapper { width: 280px; height: 340px; }
+    section { padding: 80px 30px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .techview-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; text-align: center; }
+    .footer-copy { text-align: center; }
+    .floating-label { display: none; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .hero-name { font-size: 48px; }
+    .ai-skills-grid { grid-template-columns: 1fr !important; }
+    .achieve-grid { grid-template-columns: 1fr !important; }
+    .community-grid { grid-template-columns: 1fr !important; }
+  }
+
+  /* ── AI SKILLS ── */
+  #ai-skills {
+    background: var(--bg);
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+  }
+  #ai-skills::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(79,142,247,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ai-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+  .ai-card {
+    border: 1px solid var(--border-subtle);
+    padding: 32px 28px;
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s;
+  }
+  .ai-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,142,247,0.04), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .ai-card:hover { border-color: var(--border); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(79,142,247,0.08); }
+  .ai-card:hover::after { opacity: 1; }
+  .ai-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .ai-icon {
+    width: 40px; height: 40px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .ai-card-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    position: relative;
+    z-index: 1;
+  }
+  .ai-card-level {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .ai-card-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--white-dim);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .ai-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .ai-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    background: var(--gold-glow);
+  }
+  .ai-bar-wrap {
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .ai-bar-track {
+    height: 2px;
+    background: var(--border-subtle);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .ai-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    transition: width 1s 0.3s ease;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements {
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .achieve-card {
+    border: 1px solid var(--border-subtle);
+    padding: 36px 32px;
+    background: var(--surface2);
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .achieve-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s;
+  }
+  .achieve-card:hover { border-color: var(--border); transform: translateY(-3px); }
+  .achieve-card:hover::before { transform: scaleY(1); }
+  .achieve-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 4px;
+  }
+  .achieve-body {}
+  .achieve-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .achieve-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .achieve-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--white-dim);
+  }
+
+  /* ── COMMUNITY ── */
+  #community {
+    background: var(--bg);
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+  }
+  .community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .comm-card {
+    border: 1px solid var(--border-subtle);
+    background: var(--surface2);
+    overflow: hidden;
+    transition: all 0.35s;
+    display: flex;
+    flex-direction: column;
+  }
+  .comm-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(79,142,247,0.08); }
+  .comm-card-banner {
+    height: 6px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .comm-card-body {
+    padding: 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .comm-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .comm-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .comm-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--white-dim);
+    flex: 1;
+    margin-bottom: 20px;
+  }
+  .comm-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    transition: all 0.3s;
+    width: fit-content;
+  }
+  .comm-link:hover { border-color: var(--gold); gap: 12px; }
+  .comm-link svg { flex-shrink: 0; }
+  .comm-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .comm-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: var(--gold-glow);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+  }
+
+  /* ── KINBLOOM PRODUCT ── */
+  #kinbloom {
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+  }
+  #kinbloom::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(79,142,247,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .kinbloom-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .kinbloom-layout { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .kinbloom-content {}
+  .kinbloom-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kinbloom-logo {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(79,142,247,0.2), rgba(100,181,246,0.1));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .kinbloom-wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+  .kinbloom-wordmark span { color: var(--gold); font-style: italic; }
+  .kinbloom-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .kinbloom-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    margin-bottom: 28px;
+  }
+  .kinbloom-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .kinbloom-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--white-dim);
+    line-height: 1.5;
+  }
+  .kinbloom-feat::before {
+    content: '→';
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .kinbloom-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .kb-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: var(--gold);
+    color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .kb-btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .kb-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border: 1px solid var(--border);
+    color: var(--white-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .kb-btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .kinbloom-visual {
+    position: relative;
+    min-height: 400px;
+  }
+  .kb-tree-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+  }
+  .kb-tree-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .kb-tree-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .kb-tree-dot.red { background: #ff6b6b; }
+  .kb-tree-dot.yellow { background: #ffd93d; }
+  .kb-tree-dot.green { background: #6bcb77; }
+  .kb-tree-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-left: 8px;
+  }
+  .kb-tree-svg {
+    width: 100%;
+    display: block;
+  }
+  .kb-stats-row {
+    display: flex;
+    gap: 1px;
+    background: var(--border-subtle);
+    margin-top: 1px;
+  }
+  .kb-stat {
+    flex: 1;
+    background: var(--surface2);
+    padding: 16px;
+    text-align: center;
+  }
+  .kb-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kb-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+  /* ── HOBBIES ── */
+  #hobbies {
+    background: var(--bg);
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+  }
+  #hobbies::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 50% at 20% 50%, rgba(79,142,247,0.05) 0%, transparent 70%),
+                radial-gradient(ellipse 45% 50% at 80% 50%, rgba(168,85,247,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hobbies-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 800px) { .hobbies-layout { grid-template-columns: 1fr; } }
+  .hobby-card {
+    position: relative;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface2);
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+  }
+  .hobby-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 24px 64px rgba(0,0,0,0.35); }
+  .hobby-bar { height: 4px; width: 100%; }
+  .hobby-inner { display: grid; grid-template-columns: 1fr 1fr; min-height: 280px; }
+  .hobby-text-col {
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+  }
+  .hobby-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hobby-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .hobby-title em { font-style: italic; }
+  .hobby-desc {
+    font-size: 14px;
+    line-height: 1.72;
+    color: var(--white-dim);
+    flex: 1;
+    margin-bottom: 24px;
+  }
+  .hobby-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .hobby-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+  .hobby-visual-col { position: relative; overflow: hidden; min-height: 280px; }
+  .hobby-visual-col svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hobby-card--ps .hobby-bar   { background: linear-gradient(90deg, #003791, #0070cc, #5b9cf6); }
+  .hobby-card--ps .hobby-eyebrow { color: #5b9cf6; }
+  .hobby-card--ps .hobby-tag  { color: #7aaff9; border-color: rgba(79,142,247,0.35); background: rgba(79,142,247,0.08); }
+  .hobby-card--novel .hobby-bar  { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+  .hobby-card--novel .hobby-eyebrow { color: #c084fc; }
+  .hobby-card--novel .hobby-tag { color: #c084fc; border-color: rgba(192,132,252,0.35); background: rgba(192,132,252,0.08); }
+
+  /* ── PRODUCTS DELIVERED ── */
+  #products-delivered {
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+  }
+  #products-delivered::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(79,142,247,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 900px) { .products-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 580px) { .products-grid { grid-template-columns: 1fr; } }
+
+  .prod-card {
+    background: var(--surface2);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .prod-card:hover {
+    border-color: var(--border);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .prod-card-top {
+    padding: 32px 28px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .prod-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .prod-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .prod-type-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 4px 10px;
+    border: 1px solid var(--gold-dim);
+    background: var(--gold-glow);
+    border-radius: 3px;
+  }
+  .prod-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .prod-name span { color: var(--gold); font-style: italic; }
+  .prod-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .prod-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--white-dim);
+    flex: 1;
+    margin-bottom: 20px;
+  }
+  .prod-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .prod-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border: 1px solid var(--border-subtle);
+    color: var(--white-dim);
+    border-radius: 3px;
+    background: var(--white-faint);
+  }
+  .prod-card-bottom {
+    border-top: 1px solid var(--border-subtle);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .prod-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+  .prod-status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 6px rgba(74,222,128,0.6);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .prod-status-dot.amber { background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.6); }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+  .prod-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .prod-link:hover { gap: 10px; }
+  /* accent bar on hover */
+  .prod-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .prod-card:hover::after { transform: scaleX(1); }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<div class="floating-label" id="navDots">
+  <div class="nav-dot active" data-target="hero" title="Home"></div>
+  <div class="nav-dot" data-target="about" title="Who I Am"></div>
+  <div class="nav-dot" data-target="philosophy" title="Core Belief"></div>
+  <div class="nav-dot" data-target="experience" title="Experience"></div>
+  <div class="nav-dot" data-target="products-delivered" title="What I've Built"></div>
+  <div class="nav-dot" data-target="skills" title="Skills"></div>
+  <div class="nav-dot" data-target="ai-skills" title="AI Skills"></div>
+  <div class="nav-dot" data-target="achievements" title="Achievements"></div>
+  <div class="nav-dot" data-target="community" title="Community"></div>
+  <div class="nav-dot" data-target="hobbies" title="Beyond Code"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-name">Nitin <em>Gupta</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">Who I Am</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#products-delivered">What I've Built</a></li>
+    <li><a href="#skills">Expertise</a></li>
+    <li><a href="#ai-skills">AI</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#community">Community</a></li>
+    <li>
+      <a href="https://www.linkedin.com/in/nitin-gupta1886/" target="_blank" rel="noopener" class="nav-linkedin">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        Connect on LinkedIn
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <!-- Photo centred at top of hero -->
+  <div class="profile-wrapper">
+    <div class="profile-ring"></div>
+    <div class="profile-ring-gap"></div>
+    <div class="profile-frame"></div>
+    <div class="profile-frame2"></div>
+    <div class="profile-photo-container" id="photoContainer">
+      <!-- Drop your photo: replace the div below with <img src="your-photo.jpg" alt="Nitin Gupta"> -->
+      <div class="profile-photo-placeholder">
+        <div class="profile-initials">NG</div>
+        <div class="profile-add-photo">Add Photo</div>
+      </div>
+    </div>
+    <div class="profile-badge">Director — Technical</div>
+  </div>
+  <div class="years-badge"></div>
+
+  <!-- Text content -->
+  <div class="hero-left">
+    <p class="hero-eyebrow">Technology Leader</p>
+    <h1 class="hero-name">Nitin <span>Gupta</span></h1>
+    <p class="hero-title">Director — Technical · Comviva Technologies · 16 Years of Impact</p>
+    <blockquote class="hero-thought">
+      "Technology is not just a tool — it's the canvas on which the future is painted. I believe in building systems that outlast their creators."
+    </blockquote>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Journey</a>
+      <a href="#products-delivered" class="btn-outline">See Products</a>
+      <a href="https://www.linkedin.com/in/nitin-gupta1886/" target="_blank" rel="noopener" class="btn-linkedin">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right"></div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Strategic Leadership</span><span class="dot">·</span>
+    <span>Telecom Technology</span><span class="dot">·</span>
+    <span>Digital Transformation</span><span class="dot">·</span>
+    <span>Enterprise Architecture</span><span class="dot">·</span>
+    <span>Product Innovation</span><span class="dot">·</span>
+    <span>Team Building</span><span class="dot">·</span>
+    <span>16 Years at Comviva</span><span class="dot">·</span>
+    <span>Strategic Leadership</span><span class="dot">·</span>
+    <span>Telecom Technology</span><span class="dot">·</span>
+    <span>Digital Transformation</span><span class="dot">·</span>
+    <span>Enterprise Architecture</span><span class="dot">·</span>
+    <span>Product Innovation</span><span class="dot">·</span>
+    <span>Team Building</span><span class="dot">·</span>
+    <span>16 Years at Comviva</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT — Who I Am -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2 class="section-title">Crafting <em>technology</em><br>that matters.</h2>
+      <p>I'm <strong>Nitin Gupta</strong>, a technology leader with over <strong>16 years of deep-rooted experience</strong> at Comviva Technologies — one of the world's leading providers of mobility solutions. My journey has been one of consistent growth, starting from the trenches of engineering and rising to direct entire technical divisions.</p>
+      <p>I thrive at the intersection of <strong>people, product, and platform</strong>. Whether it's architecting enterprise systems, mentoring future leaders, or driving cross-functional delivery — I bring clarity to complexity and <strong>execution to vision</strong>.</p>
+      <p>My approach is simple: <strong>build things right, build things that last, and build teams that can do it without you.</strong></p>
+      <div style="margin-top:40px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+        <a href="https://www.linkedin.com/in/nitin-gupta1886/" target="_blank" rel="noopener" class="btn-linkedin" style="font-size:12px; padding:16px 32px; letter-spacing:0.18em;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          View LinkedIn Profile
+        </a>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; color:var(--white-dim); text-transform:uppercase; opacity:0.6;">linkedin.com/in/nitin-gupta1886</span>
+      </div>
+    </div>
+    <div class="about-stats reveal reveal-delay-2">
+      <div class="stat-item">
+        <div class="stat-num">16+</div>
+        <div class="stat-label">Years at Comviva</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Engineers Led</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Global Deployments</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Problems Solved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY — My Core Belief -->
+<section id="philosophy">
+  <div class="philosophy-quote reveal">
+    <span class="quote-mark">"</span>
+    <p class="philosophy-text">
+      The best technology is invisible. It empowers people without demanding their attention, scales without showing the seams, and evolves without breaking the promise made to those who depend on it.
+    </p>
+    <p class="philosophy-author">— Nitin Gupta · My Core Belief</p>
+  </div>
+</section>
+
+<!-- EXPERIENCE — One company. Infinite growth. -->
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title reveal">One company.<br><em>Infinite growth.</em></h2>
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-period">Jul 2025 — Present</div>
+      <div class="exp-role">
+        Technical Director
+        <span class="current-badge"><span class="current-dot"></span>Current</span>
+      </div>
+      <div class="exp-company">Comviva Technologies · Gurugram, India · Hybrid</div>
+      <div class="exp-desc">
+        Director-level technology management with full ownership of engineering excellence, architecture decisions, and delivery governance. Driving the organisation's next phase of growth by enabling a culture of innovation, operational discipline, and product-led thinking across global markets.
+      </div>
+      <div class="exp-highlights">
+        <span class="exp-highlight">P&L Accountability</span>
+        <span class="exp-highlight">Multi-Region Delivery</span>
+        <span class="exp-highlight">Executive Stakeholder</span>
+        <span class="exp-highlight">Innovation Strategy</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-dot"></div>
+      <div class="exp-period">Jul 2021 — Jul 2025 · 4 yrs 1 mo</div>
+      <div class="exp-role">Senior Technical Manager</div>
+      <div class="exp-company">Comviva Technologies · Gurugram, India</div>
+      <div class="exp-desc">
+        Scaled engineering teams from single-digit to 50+ engineers across multiple product lines. Introduced Agile at scale, restructured delivery pipelines and led the architectural transition from monolith to microservices — reducing TTM by 40%.
+      </div>
+      <div class="exp-highlights">
+        <span class="exp-highlight">Team Scaling</span>
+        <span class="exp-highlight">Agile Transformation</span>
+        <span class="exp-highlight">Architecture Modernization</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-2">
+      <div class="exp-dot"></div>
+      <div class="exp-period">Aug 2017 — Jun 2021 · 3 yrs 11 mos</div>
+      <div class="exp-role">Senior Technical Lead</div>
+      <div class="exp-company">Comviva Technologies · Gurugram, India</div>
+      <div class="exp-desc">
+        Led critical product engineering for mobile financial services and CVS platforms deployed across 30+ telecom operators globally. Built deep expertise in mission-critical telecom systems handling high-concurrency real-time workloads. Travelled onsite to Sierra Leone, Tchad, Tanzania, Uganda, Nigeria, and Cameroon.
+      </div>
+      <div class="exp-highlights">
+        <span class="exp-highlight">CVS Platforms</span>
+        <span class="exp-highlight">Global Deployments</span>
+        <span class="exp-highlight">Onsite Delivery</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-3">
+      <div class="exp-dot"></div>
+      <div class="exp-period">Aug 2015 — Jul 2017 · 2 yrs</div>
+      <div class="exp-role">Technical Lead</div>
+      <div class="exp-company">Comviva Technologies · Greater Bengaluru Area</div>
+      <div class="exp-desc">
+        Developed and implemented flagship products: Loyalty Management System, Campaign Management, IRIS, RMS, Winback, and MRTM. Proposed and carried out key architectural decisions with excellent comprehension of business processes.
+      </div>
+      <div class="exp-highlights">
+        <span class="exp-highlight">Loyalty Management</span>
+        <span class="exp-highlight">Campaign Management</span>
+        <span class="exp-highlight">MRTM</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-4">
+      <div class="exp-dot"></div>
+      <div class="exp-period">Aug 2013 — Jul 2015 · 2 yrs</div>
+      <div class="exp-role">Lead Engineer</div>
+      <div class="exp-company">Comviva Technologies · Bangalore</div>
+      <div class="exp-desc">
+        Led engineering delivery of VAS-based solutions. Awarded Best Talent Award (2013 & 2015) and Star Talent Award (2014) in recognition of outstanding engineering contributions.
+      </div>
+      <div class="exp-highlights">
+        <span class="exp-highlight">VAS Engineering</span>
+        <span class="exp-highlight">Best Talent Award 2013 & 2015</span>
+        <span class="exp-highlight">Star Talent Award 2014</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-5">
+      <div class="exp-dot"></div>
+      <div class="exp-period">Aug 2011 — Jul 2013 · 2 yrs</div>
+      <div class="exp-role">Senior Software Engineer</div>
+      <div class="exp-company">Comviva Technologies · Bangalore</div>
+      <div class="exp-desc">
+        Delivered RMS Orange Cameroon — Top Team Award recipient for quick deployment and go live. Deep work in algorithms, data structures, and core Java platform engineering.
+      </div>
+      <div class="exp-highlights">
+        <span class="exp-highlight">RMS Orange Cameroon</span>
+        <span class="exp-highlight">Top Team Award</span>
+        <span class="exp-highlight">Core Java</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-period">Jul 2009 — Jul 2011 · 2 yrs 1 mo</div>
+      <div class="exp-role">Software Engineer</div>
+      <div class="exp-company">Comviva Technologies · Noida, India</div>
+      <div class="exp-desc">
+        Where the journey began. Joined as a software developer and quickly established credibility through deep technical problem-solving, cross-team collaboration, and building core platform components that remain foundational to Comviva's products today.
+      </div>
+      <div class="exp-highlights">
+        <span class="exp-highlight">Core Engineering</span>
+        <span class="exp-highlight">Platform Foundation</span>
+        <span class="exp-highlight">Technical Excellence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I'VE BUILT — combined Products Delivered + Projects + KinBloom -->
+<section id="products-delivered">
+  <div class="section-label">Turning Ideas into Impact</div>
+  <h2 class="section-title reveal">What I've Built<br><em>Products I've shipped to the world.</em></h2>
+
+  <div class="products-grid">
+
+    <!-- Next-Gen Mobilitix -->
+    <div class="prod-card reveal">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(79,142,247,0.2),rgba(100,181,246,0.1));border:1px solid rgba(79,142,247,0.3);">📡</div>
+          <span class="prod-type-tag">Enterprise · Telecom</span>
+        </div>
+        <div class="prod-name">Next-Gen <span>Mobilitix</span></div>
+        <div class="prod-tagline">Mobile Financial Services Platform</div>
+        <div class="prod-desc">Architected and delivered a next-generation mobile financial services platform serving 20M+ subscribers across African and Asian telecom markets. Built for 99.999% availability with real-time fraud detection and sub-100ms transaction processing.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Java</span>
+          <span class="prod-badge">Microservices</span>
+          <span class="prod-badge">Kafka</span>
+          <span class="prod-badge">AWS</span>
+          <span class="prod-badge">Redis</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Production · 20M+ Users</div>
+        <a href="#experience" class="prod-link">See Journey →</a>
+      </div>
+    </div>
+
+    <!-- Loyalty Management System -->
+    <div class="prod-card reveal reveal-delay-1">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(245,158,11,0.1));border:1px solid rgba(251,191,36,0.3);">🎁</div>
+          <span class="prod-type-tag" style="color:#fbbf24;border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.06);">Enterprise · CVS</span>
+        </div>
+        <div class="prod-name">Loyalty <span style="color:#fbbf24;">Management System</span></div>
+        <div class="prod-tagline">Consumer Value Solution · Global Operators</div>
+        <div class="prod-desc">Designed and delivered a multi-tier loyalty platform enabling telecom operators to reward, retain, and grow their subscriber base. Integrated with Campaign Management, MRTM, and real-time CVM pipelines — achieving IDR 100 Billion monthly CVM revenue milestone.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Spring Boot</span>
+          <span class="prod-badge">Oracle</span>
+          <span class="prod-badge">Kafka</span>
+          <span class="prod-badge">CVS</span>
+          <span class="prod-badge">CVM</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Production · Multi-Operator</div>
+        <a href="#achievements" class="prod-link" style="color:#fbbf24;">Achievements →</a>
+      </div>
+    </div>
+
+    <!-- Campaign Management / IRIS / RMS / MRTM -->
+    <div class="prod-card reveal reveal-delay-2">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(168,85,247,0.2),rgba(139,92,246,0.1));border:1px solid rgba(168,85,247,0.3);">📊</div>
+          <span class="prod-type-tag" style="color:#c084fc;border-color:rgba(192,132,252,0.3);background:rgba(192,132,252,0.06);">Enterprise · Analytics</span>
+        </div>
+        <div class="prod-name">Campaign & <span style="color:#c084fc;">Revenue Suite</span></div>
+        <div class="prod-tagline">Campaign Management · IRIS · RMS · MRTM · Winback</div>
+        <div class="prod-desc">A suite of interconnected products: Campaign Management for targeted subscriber outreach, IRIS for real-time intelligence, RMS for revenue management, MRTM for multi-revenue tracking, and Winback for churn prevention — deployed across 15+ operators.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Campaign Mgmt</span>
+          <span class="prod-badge">IRIS</span>
+          <span class="prod-badge">RMS</span>
+          <span class="prod-badge">MRTM</span>
+          <span class="prod-badge">Winback</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Production · 15+ Operators</div>
+        <a href="#experience" class="prod-link" style="color:#c084fc;">See Journey →</a>
+      </div>
+    </div>
+
+    <!-- KinBloom -->
+    <div class="prod-card reveal">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(79,142,247,0.2),rgba(100,181,246,0.1));border:1px solid rgba(79,142,247,0.3);">🌳</div>
+          <span class="prod-type-tag">Personal · Web App</span>
+        </div>
+        <div class="prod-name">Kin<span>Bloom</span></div>
+        <div class="prod-tagline">Family Tree Generation Platform</div>
+        <div class="prod-desc">A digital platform that lets families discover, build, and preserve their generational story. Interactive multi-generation family tree builder with photo, story, and event timeline integration per member. Privacy-first architecture.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Family Tech</span>
+          <span class="prod-badge">React</span>
+          <span class="prod-badge">Node.js</span>
+          <span class="prod-badge">Cloud</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Live</div>
+        <a href="#kinbloom" class="prod-link">Explore →</a>
+      </div>
+    </div>
+
+    <!-- ToyJoy Box -->
+    <div class="prod-card reveal reveal-delay-1">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(61,220,132,0.2),rgba(0,200,83,0.1));border:1px solid rgba(61,220,132,0.3);">🧸</div>
+          <span class="prod-type-tag" style="color:#3ddc84;border-color:rgba(61,220,132,0.3);background:rgba(61,220,132,0.06);">Android · Kids</span>
+        </div>
+        <div class="prod-name">ToyJoy <span style="color:#3ddc84;">Box</span></div>
+        <div class="prod-tagline">Kids Toy Organizer Fun App · Google Play</div>
+        <div class="prod-desc">A fun and engaging toy organizer app for kids — helps children discover, catalogue, and manage their toy collection in a colourful, gamified way. Designed to encourage tidiness and creativity through play.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Android</span>
+          <span class="prod-badge">Kotlin</span>
+          <span class="prod-badge">Kids UX</span>
+          <span class="prod-badge">Play Store</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Published</div>
+        <a href="https://play.google.com" target="_blank" rel="noopener" class="prod-link" style="color:#3ddc84;">Play Store →</a>
+      </div>
+    </div>
+
+    <!-- BrightMinds -->
+    <div class="prod-card reveal reveal-delay-2">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(245,158,11,0.1));border:1px solid rgba(251,191,36,0.3);">🎓</div>
+          <span class="prod-type-tag" style="color:#fbbf24;border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.06);">Android · Kids</span>
+        </div>
+        <div class="prod-name">Bright<span style="color:#fbbf24;">Minds</span></div>
+        <div class="prod-tagline">All-Subject Fun Learning App · Google Play</div>
+        <div class="prod-desc">An interactive multi-subject learning app for kids covering Maths, Science, English, GK and more — built around curiosity-driven content, gamified progress, and adaptive difficulty to make every subject fun and engaging.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Android</span>
+          <span class="prod-badge">Kotlin</span>
+          <span class="prod-badge">EdTech</span>
+          <span class="prod-badge">Gamification</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Published</div>
+        <a href="https://play.google.com" target="_blank" rel="noopener" class="prod-link" style="color:#fbbf24;">Play Store →</a>
+      </div>
+    </div>
+
+    <!-- PhonIQ -->
+    <div class="prod-card reveal">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(168,85,247,0.2),rgba(139,92,246,0.1));border:1px solid rgba(168,85,247,0.3);">🔤</div>
+          <span class="prod-type-tag" style="color:#c084fc;border-color:rgba(192,132,252,0.3);background:rgba(192,132,252,0.06);">Android · Kids</span>
+        </div>
+        <div class="prod-name">Phon<span style="color:#c084fc;">IQ</span></div>
+        <div class="prod-tagline">Kids Phonics App · Google Play</div>
+        <div class="prod-desc">A phonics learning app that helps young children build strong reading foundations through interactive sound-letter activities, word building games, and animated stories — designed for early childhood literacy.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Android</span>
+          <span class="prod-badge">Kotlin</span>
+          <span class="prod-badge">Phonics</span>
+          <span class="prod-badge">Early Learning</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Published</div>
+        <a href="https://play.google.com" target="_blank" rel="noopener" class="prod-link" style="color:#c084fc;">Play Store →</a>
+      </div>
+    </div>
+
+    <!-- Coin Quest -->
+    <div class="prod-card reveal reveal-delay-1">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.25),rgba(245,158,11,0.12));border:1px solid rgba(251,191,36,0.35);">🪙</div>
+          <span class="prod-type-tag" style="color:#fbbf24;border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.06);">Android · Kids</span>
+        </div>
+        <div class="prod-name">Coin <span style="color:#fbbf24;">Quest</span></div>
+        <div class="prod-tagline">Kids Finance App · Google Play</div>
+        <div class="prod-desc">A finance literacy app for kids — teaches children about money, saving, budgeting, and smart spending through fun quests, virtual economies, and real-world money scenarios. Building financially smart kids, one quest at a time.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Android</span>
+          <span class="prod-badge">Kotlin</span>
+          <span class="prod-badge">FinLit</span>
+          <span class="prod-badge">Gamified</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Published</div>
+        <a href="https://play.google.com" target="_blank" rel="noopener" class="prod-link" style="color:#fbbf24;">Play Store →</a>
+      </div>
+    </div>
+
+    <!-- AI Review Agent -->
+    <div class="prod-card reveal reveal-delay-2">
+      <div class="prod-card-top">
+        <div class="prod-icon-row">
+          <div class="prod-icon" style="background:linear-gradient(135deg,rgba(79,142,247,0.2),rgba(100,181,246,0.1));border:1px solid rgba(79,142,247,0.3);">🤖</div>
+          <span class="prod-type-tag">Internal Tool · AI</span>
+        </div>
+        <div class="prod-name">AI Review <span>Agent</span></div>
+        <div class="prod-tagline">Amazon Bedrock · Claude · GitLab CI</div>
+        <div class="prod-desc">Organisation's first AI-powered PR review pipeline — migrated from Bitbucket + Gemini to GitLab + Amazon Bedrock Claude. Reduces review latency by 40%, surfaces security issues automatically, ensures code quality consistency at scale.</div>
+        <div class="prod-badges">
+          <span class="prod-badge">Amazon Bedrock</span>
+          <span class="prod-badge">Claude AI</span>
+          <span class="prod-badge">GitLab CI</span>
+          <span class="prod-badge">OIDC IAM</span>
+        </div>
+      </div>
+      <div class="prod-card-bottom">
+        <div class="prod-status"><div class="prod-status-dot"></div>Production</div>
+        <a href="#ai-skills" class="prod-link">Learn More →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS — Toolkit & Expertise (no tech stack) -->
+<section id="skills">
+  <div class="section-label">Toolkit & Expertise</div>
+  <h2 class="section-title reveal">The competencies, frameworks &<br><em>tools behind 16+ years.</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">🏗</div>
+      <div class="skill-name">Technical Architecture</div>
+      <div class="skill-desc">Designing robust, scalable systems that handle millions of transactions across global telecom networks. Deep expertise in microservices, high-availability systems, and cloud-native design.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microservices</span>
+        <span class="skill-tag">Cloud Native</span>
+        <span class="skill-tag">High Availability</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">Strategic Leadership</div>
+      <div class="skill-desc">Translating business vision into executable technology roadmaps. Aligning engineering teams with organizational goals across global, multi-cultural deployments.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">OKRs</span>
+        <span class="skill-tag">Roadmapping</span>
+        <span class="skill-tag">Stakeholder Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">CVS — Consumer Value Solutions</div>
+      <div class="skill-desc">Deep expertise in Consumer Value Solutions — loyalty, campaign management, subscriber engagement platforms, and real-time CVM across global telecom operators in Africa, Asia, and the Middle East.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">CVS</span>
+        <span class="skill-tag">CVM</span>
+        <span class="skill-tag">BSS/OSS</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-4">
+      <div class="skill-icon">👥</div>
+      <div class="skill-name">People & Culture</div>
+      <div class="skill-desc">Building high-performance engineering cultures. Mentoring talent, creating psychological safety, and driving accountability across teams of 50+ engineers.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Talent Dev</span>
+        <span class="skill-tag">Mentoring</span>
+        <span class="skill-tag">Culture Building</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-5">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">Digital Transformation</div>
+      <div class="skill-desc">Leading end-to-end digital transformation journeys — from legacy modernization to cloud-first architecture adoption. AWS Certified Cloud Practitioner. Agile at scale.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Cloud Migration</span>
+        <span class="skill-tag">DevOps</span>
+        <span class="skill-tag">Agile at Scale</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">🔬</div>
+      <div class="skill-name">Product Engineering</div>
+      <div class="skill-desc">Bridging product thinking with engineering rigour. Owning full product lifecycle from ideation to global rollout across enterprise, B2C, and kids' app verticals.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Product Strategy</span>
+        <span class="skill-tag">GTM</span>
+        <span class="skill-tag">Global Delivery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SKILLS -->
+<section id="ai-skills">
+  <div class="section-label">Artificial Intelligence</div>
+  <h2 class="section-title reveal">Building with the<br><em>intelligence of tomorrow.</em></h2>
+  <div class="ai-skills-grid">
+
+    <div class="ai-card reveal">
+      <div class="ai-card-header">
+        <div class="ai-icon">🤖</div>
+        <div class="ai-card-name">Generative AI & LLMs</div>
+      </div>
+      <div class="ai-card-level">Advanced · Hands-on</div>
+      <div class="ai-card-desc">Designing and deploying LLM-powered automation systems in enterprise CI/CD pipelines. Built AI-driven PR review agents using Claude (Anthropic) via Amazon Bedrock with OIDC-based IAM authentication.</div>
+      <div class="ai-tags">
+        <span class="ai-tag">Claude AI</span>
+        <span class="ai-tag">Gemini</span>
+        <span class="ai-tag">GPT-4</span>
+        <span class="ai-tag">Prompt Engineering</span>
+      </div>
+      <div class="ai-bar-wrap"><div class="ai-bar-track"><div class="ai-bar-fill" style="width:88%"></div></div></div>
+    </div>
+
+    <div class="ai-card reveal reveal-delay-1">
+      <div class="ai-card-header">
+        <div class="ai-icon">☁️</div>
+        <div class="ai-card-name">Amazon Bedrock</div>
+      </div>
+      <div class="ai-card-level">Advanced · Production Use</div>
+      <div class="ai-card-desc">Integrating foundation models into GitLab CI/CD workflows via boto3. OIDC-based cross-account IAM authentication for secure, scalable AI invocation in enterprise environments.</div>
+      <div class="ai-tags">
+        <span class="ai-tag">boto3</span>
+        <span class="ai-tag">OIDC IAM</span>
+        <span class="ai-tag">GitLab CI</span>
+        <span class="ai-tag">Claude 3.5</span>
+      </div>
+      <div class="ai-bar-wrap"><div class="ai-bar-track"><div class="ai-bar-fill" style="width:85%"></div></div></div>
+    </div>
+
+    <div class="ai-card reveal reveal-delay-2">
+      <div class="ai-card-header">
+        <div class="ai-icon">🔍</div>
+        <div class="ai-card-name">RAG & AI Pipelines</div>
+      </div>
+      <div class="ai-card-level">Practitioner · Applied</div>
+      <div class="ai-card-desc">Building Retrieval-Augmented Generation pipelines to ground LLM outputs in domain-specific knowledge. Applying RAG to improve context relevance in code review, documentation, and support automation.</div>
+      <div class="ai-tags">
+        <span class="ai-tag">RAG</span>
+        <span class="ai-tag">Vector DBs</span>
+        <span class="ai-tag">LangChain</span>
+        <span class="ai-tag">Embeddings</span>
+      </div>
+      <div class="ai-bar-wrap"><div class="ai-bar-track"><div class="ai-bar-fill" style="width:75%"></div></div></div>
+    </div>
+
+    <div class="ai-card reveal">
+      <div class="ai-card-header">
+        <div class="ai-icon">🔬</div>
+        <div class="ai-card-name">AI-Powered Code Review</div>
+      </div>
+      <div class="ai-card-level">Built & Deployed</div>
+      <div class="ai-card-desc">Architected and shipped a fully automated PR review agent — migrated from Bitbucket + Gemini to GitLab + Amazon Bedrock Claude. Reduces review latency, ensures consistency, and surfaces security & quality issues automatically.</div>
+      <div class="ai-tags">
+        <span class="ai-tag">PR Automation</span>
+        <span class="ai-tag">GitLab Webhooks</span>
+        <span class="ai-tag">Code Quality</span>
+        <span class="ai-tag">Security Scan</span>
+      </div>
+      <div class="ai-bar-wrap"><div class="ai-bar-track"><div class="ai-bar-fill" style="width:90%"></div></div></div>
+    </div>
+
+    <div class="ai-card reveal reveal-delay-1">
+      <div class="ai-card-header">
+        <div class="ai-icon">🎯</div>
+        <div class="ai-card-name">Prompt Engineering</div>
+      </div>
+      <div class="ai-card-level">Advanced · Systematic</div>
+      <div class="ai-card-desc">Crafting precise, context-rich prompts for enterprise use cases including code analysis, documentation generation, and automated decision support. Applies chain-of-thought and role-based prompting patterns.</div>
+      <div class="ai-tags">
+        <span class="ai-tag">Chain-of-Thought</span>
+        <span class="ai-tag">Few-Shot</span>
+        <span class="ai-tag">System Prompts</span>
+        <span class="ai-tag">Output Control</span>
+      </div>
+      <div class="ai-bar-wrap"><div class="ai-bar-track"><div class="ai-bar-fill" style="width:87%"></div></div></div>
+    </div>
+
+    <div class="ai-card reveal reveal-delay-2">
+      <div class="ai-card-header">
+        <div class="ai-icon">⚙️</div>
+        <div class="ai-card-name">AI in DevOps & MLOps</div>
+      </div>
+      <div class="ai-card-level">Practitioner · Strategic</div>
+      <div class="ai-card-desc">Embedding AI into DevOps pipelines — automated test generation, intelligent CI triggers, anomaly detection in deployments. Driving the shift toward AI-augmented engineering practices across engineering teams.</div>
+      <div class="ai-tags">
+        <span class="ai-tag">CI/CD AI</span>
+        <span class="ai-tag">Test Gen</span>
+        <span class="ai-tag">Anomaly Detection</span>
+        <span class="ai-tag">GitHub Copilot</span>
+      </div>
+      <div class="ai-bar-wrap"><div class="ai-bar-track"><div class="ai-bar-fill" style="width:80%"></div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Recognition & Milestones</div>
+  <h2 class="section-title reveal">Moments that<br><em>defined the journey.</em></h2>
+  <div class="achieve-grid">
+
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">🏆</div>
+      <div class="achieve-body">
+        <div class="achieve-year">2024 · Comviva</div>
+        <div class="achieve-title">Technical Director Appointment</div>
+        <div class="achieve-desc">Promoted to Technical Director — the highest individual technical authority within the engineering division — recognising 16 years of consistent delivery, leadership, and innovation impact.</div>
+      </div>
+    </div>
+
+    <div class="achieve-card reveal reveal-delay-1">
+      <div class="achieve-icon">🌍</div>
+      <div class="achieve-body">
+        <div class="achieve-year">2022 · Global Delivery</div>
+        <div class="achieve-title">30+ Operator Deployments Milestone</div>
+        <div class="achieve-desc">Led engineering teams to successfully deploy and sustain mission-critical platforms across 30+ global telecom operators, spanning Africa, Asia, and the Middle East — serving 100M+ end users.</div>
+      </div>
+    </div>
+
+    <div class="achieve-card reveal reveal-delay-2">
+      <div class="achieve-icon">⚡</div>
+      <div class="achieve-body">
+        <div class="achieve-year">2021 · Architecture</div>
+        <div class="achieve-title">Cloud-Native Transformation Lead</div>
+        <div class="achieve-desc">Spearheaded the full migration from a decade-old monolithic stack to a cloud-native microservices architecture — delivering 60% reduction in infrastructure costs and enabling continuous deployment.</div>
+      </div>
+    </div>
+
+    <div class="achieve-card reveal reveal-delay-3">
+      <div class="achieve-icon">🏅</div>
+      <div class="achieve-body">
+        <div class="achieve-year">2013 · 2015 · 2017 · Comviva</div>
+        <div class="achieve-title">Best Talent Award</div>
+        <div class="achieve-desc">Awarded the Best Talent Award at Comviva Technologies three times — in 2013, 2015, and 2017 — in recognition of exceptional technical contribution, leadership potential, and consistent high performance.</div>
+      </div>
+    </div>
+
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">⭐</div>
+      <div class="achieve-body">
+        <div class="achieve-year">2014 · 2016 · 2018 · 2020 · 2021</div>
+        <div class="achieve-title">Star Talent Award</div>
+        <div class="achieve-desc">Received the Star Talent Award five times across consecutive years — a sustained recognition for delivering standout results, mentoring peers, and driving innovation across product lines.</div>
+      </div>
+    </div>
+
+    <div class="achieve-card reveal reveal-delay-1">
+      <div class="achieve-icon">🌱</div>
+      <div class="achieve-body">
+        <div class="achieve-year">2023 · Product</div>
+        <div class="achieve-title">KinBloom — Solo Product Launch</div>
+        <div class="achieve-desc">Founded, designed, and launched KinBloom — a family tree generation platform — as a personal product initiative. Full-stack solo build demonstrating product thinking beyond the corporate context.</div>
+      </div>
+    </div>
+
+    <div class="achieve-card reveal reveal-delay-2">
+      <div class="achieve-icon">💰</div>
+      <div class="achieve-body">
+        <div class="achieve-year">Dec 2020 · Comviva</div>
+        <div class="achieve-title">IDR 100 Billion Monthly CVM Revenue — MRTM</div>
+        <div class="achieve-desc">Recognised for outstanding contribution to achieving IDR 100 Billion monthly CVM revenue milestone through the MRTM platform — a landmark achievement in telecom revenue management at scale.</div>
+      </div>
+    </div>
+
+    <div class="achieve-card reveal reveal-delay-3">
+      <div class="achieve-icon">🏆</div>
+      <div class="achieve-body">
+        <div class="achieve-year">Feb 2021 · Comviva</div>
+        <div class="achieve-title">OKW Top Team Award — CVM 2.0</div>
+        <div class="achieve-desc">Awarded the OKW Top Team Award in recognition of outstanding contribution to the CVM 2.0 Project — a next-generation consumer value management platform reshaping how operators engage and retain subscribers.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KINBLOOM PRODUCT -->
+<section id="kinbloom">
+  <div class="section-label">Personal Product</div>
+  <div class="kinbloom-layout">
+
+    <div class="kinbloom-content reveal">
+      <div class="kinbloom-logo-row">
+        <div class="kinbloom-logo">🌳</div>
+        <div class="kinbloom-wordmark">Kin<span>Bloom</span></div>
+      </div>
+      <div class="kinbloom-tagline">Family Tree Generation Platform</div>
+      <div class="kinbloom-desc">
+        KinBloom is a personal product I built from the ground up — a digital platform that lets families discover, build, and preserve their generational story. It turns complex family data into beautiful, interactive family trees that span generations.
+      </div>
+      <div class="kinbloom-features">
+        <div class="kinbloom-feat">Visual, interactive multi-generation family tree builder</div>
+        <div class="kinbloom-feat">Smart relationship inference and conflict detection</div>
+        <div class="kinbloom-feat">Photo, story, and event timeline integration per member</div>
+        <div class="kinbloom-feat">Export to shareable digital and printable formats</div>
+        <div class="kinbloom-feat">Privacy-first architecture — your family data stays yours</div>
+      </div>
+      <div class="kinbloom-ctas">
+        <a href="#" class="kb-btn-primary">🌳 Explore KinBloom</a>
+        <a href="#" class="kb-btn-outline">Learn More</a>
+      </div>
+    </div>
+
+    <div class="kinbloom-visual reveal reveal-delay-2">
+      <div class="kb-tree-card">
+        <div class="kb-tree-header">
+          <div class="kb-tree-dot red"></div>
+          <div class="kb-tree-dot yellow"></div>
+          <div class="kb-tree-dot green"></div>
+          <div class="kb-tree-title">Family Tree Preview</div>
+        </div>
+        <svg class="kb-tree-svg" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <circle cx="3" cy="3" r="1.5" fill="rgba(79,142,247,0.4)"/>
+            </marker>
+          </defs>
+          <!-- Lines -->
+          <line x1="190" y1="58" x2="100" y2="118" stroke="rgba(79,142,247,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="190" y1="58" x2="280" y2="118" stroke="rgba(79,142,247,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="100" y1="148" x2="55" y2="208" stroke="rgba(79,142,247,0.18)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="100" y1="148" x2="145" y2="208" stroke="rgba(79,142,247,0.18)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="280" y1="148" x2="235" y2="208" stroke="rgba(79,142,247,0.18)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="280" y1="148" x2="325" y2="208" stroke="rgba(79,142,247,0.18)" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- Root node -->
+          <rect x="148" y="18" width="84" height="40" rx="4" fill="rgba(79,142,247,0.15)" stroke="rgba(79,142,247,0.5)" stroke-width="1.5"/>
+          <text x="190" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#e8edf8">Grandfather</text>
+          <text x="190" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(232,237,248,0.5)">Generation I</text>
+          <!-- Level 2 -->
+          <rect x="58" y="118" width="84" height="40" rx="4" fill="rgba(79,142,247,0.10)" stroke="rgba(79,142,247,0.35)" stroke-width="1"/>
+          <text x="100" y="134" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#e8edf8">Father</text>
+          <text x="100" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(232,237,248,0.5)">Generation II</text>
+          <rect x="238" y="118" width="84" height="40" rx="4" fill="rgba(79,142,247,0.10)" stroke="rgba(79,142,247,0.35)" stroke-width="1"/>
+          <text x="280" y="134" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#e8edf8">Uncle</text>
+          <text x="280" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(232,237,248,0.5)">Generation II</text>
+          <!-- Level 3 -->
+          <rect x="13" y="208" width="84" height="40" rx="4" fill="rgba(79,142,247,0.07)" stroke="rgba(79,142,247,0.25)" stroke-width="1"/>
+          <text x="55" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#e8edf8">You</text>
+          <text x="55" y="238" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(232,237,248,0.5)">Generation III</text>
+          <rect x="103" y="208" width="84" height="40" rx="4" fill="rgba(79,142,247,0.07)" stroke="rgba(79,142,247,0.25)" stroke-width="1"/>
+          <text x="145" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#e8edf8">Sibling</text>
+          <text x="145" y="238" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(232,237,248,0.5)">Generation III</text>
+          <rect x="193" y="208" width="84" height="40" rx="4" fill="rgba(79,142,247,0.07)" stroke="rgba(79,142,247,0.25)" stroke-width="1"/>
+          <text x="235" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#e8edf8">Cousin</text>
+          <text x="235" y="238" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(232,237,248,0.5)">Generation III</text>
+          <rect x="283" y="208" width="84" height="40" rx="4" fill="rgba(79,142,247,0.07)" stroke="rgba(79,142,247,0.25)" stroke-width="1"/>
+          <text x="325" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#e8edf8">Cousin</text>
+          <text x="325" y="238" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(232,237,248,0.5)">Generation III</text>
+        </svg>
+      </div>
+      <div class="kb-stats-row">
+        <div class="kb-stat"><div class="kb-stat-num">∞</div><div class="kb-stat-label">Generations</div></div>
+        <div class="kb-stat"><div class="kb-stat-num">🌳</div><div class="kb-stat-label">Family Trees</div></div>
+        <div class="kb-stat"><div class="kb-stat-num">100%</div><div class="kb-stat-label">Privacy First</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="section-label">Giving Back</div>
+  <h2 class="section-title reveal">Beyond the office —<br><em>building for everyone.</em></h2>
+  <div class="community-grid">
+
+    <div class="comm-card reveal">
+      <div class="comm-card-banner"></div>
+      <div class="comm-card-body">
+        <div class="comm-type">✍️ Technical Writing</div>
+        <div class="comm-title">Medium Blog</div>
+        <div class="comm-meta">
+          <span class="comm-badge">Technology</span>
+          <span class="comm-badge">Architecture</span>
+          <span class="comm-badge">Leadership</span>
+        </div>
+        <div class="comm-desc">Sharing real-world insights from 16+ years of engineering leadership — covering system design, cloud architecture, AI adoption, telecom tech, and growing engineering teams. Written for practitioners, not theorists.</div>
+        <a href="https://medium.com" target="_blank" rel="noopener" class="comm-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+          Read on Medium →
+        </a>
+      </div>
+    </div>
+
+    <div class="comm-card reveal reveal-delay-1">
+      <div class="comm-card-banner" style="background: linear-gradient(90deg, #3ddc84, #00c853);"></div>
+      <div class="comm-card-body">
+        <div class="comm-type">📱 Mobile Apps</div>
+        <div class="comm-title">Android Applications</div>
+        <div class="comm-meta">
+          <span class="comm-badge">Android</span>
+          <span class="comm-badge">Kotlin</span>
+          <span class="comm-badge">Play Store</span>
+        </div>
+        <div class="comm-desc">Published Android apps on Google Play Store — built to solve everyday problems for real users. From productivity tools to utility apps, these are passion projects developed nights and weekends with focus on clean UX and performance.</div>
+        <a href="https://play.google.com" target="_blank" rel="noopener" class="comm-link" style="color: #3ddc84; border-color: rgba(61,220,132,0.3);">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.35.2.74.24 1.1.14l12.19-7.03-2.64-2.64-10.65 9.53zM.5 1.54C.19 1.9 0 2.43 0 3.1v17.8c0 .67.19 1.2.5 1.56l.08.07 9.97-9.97v-.23L.58 1.47l-.08.07zM20.52 10.15l-2.84-1.63-2.96 2.96 2.96 2.96 2.86-1.65c.82-.47.82-1.24-.02-1.64zM4.28.1L16.47 7.13l-2.64 2.64L3.18.24C3.54.14 3.93.18 4.28.4z"/></svg>
+          View on Play Store →
+        </a>
+      </div>
+    </div>
+
+    <div class="comm-card reveal reveal-delay-2">
+      <div class="comm-card-banner" style="background: linear-gradient(90deg, #7aaff9, #4f8ef7);"></div>
+      <div class="comm-card-body">
+        <div class="comm-type">🌐 Web Projects</div>
+        <div class="comm-title">Community Sites & Tools</div>
+        <div class="comm-meta">
+          <span class="comm-badge">Open Source</span>
+          <span class="comm-badge">Web</span>
+          <span class="comm-badge">Utilities</span>
+        </div>
+        <div class="comm-desc">Websites and web tools built and open-sourced for communities — from developer utilities and productivity tools to niche domain sites. KinBloom is the flagship, with more coming from a personal product roadmap.</div>
+        <a href="https://github.com" target="_blank" rel="noopener" class="comm-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          View on GitHub →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <div class="section-label">Beyond the Code</div>
+  <h2 class="section-title reveal">What <em>fuels</em> the mind<br>outside of work.</h2>
+
+  <div class="hobbies-layout">
+
+    <!-- PlayStation -->
+    <div class="hobby-card hobby-card--ps reveal">
+      <div class="hobby-bar"></div>
+      <div class="hobby-inner">
+        <div class="hobby-text-col">
+          <div>
+            <div class="hobby-eyebrow">🎮 Gaming</div>
+            <div class="hobby-title">PlayStation<em> Fan</em></div>
+            <div class="hobby-desc">Gaming is where strategy meets storytelling — the same skills that make great architecture. A lifelong PlayStation devotee who believes the best games are the ones with layered narratives, tight mechanics, and worlds worth getting lost in.</div>
+          </div>
+          <div class="hobby-tags">
+            <span class="hobby-tag">PlayStation</span>
+            <span class="hobby-tag">Story-driven</span>
+            <span class="hobby-tag">RPG</span>
+            <span class="hobby-tag">Action</span>
+          </div>
+        </div>
+        <div class="hobby-visual-col">
+          <svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="psGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0070cc" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#003791" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="220" height="280" fill="url(#psGlow)"/>
+            <!-- Controller body -->
+            <g transform="translate(110,145)">
+              <!-- main body -->
+              <ellipse cx="0" cy="10" rx="72" ry="42" fill="none" stroke="rgba(79,142,247,0.25)" stroke-width="1.5"/>
+              <!-- left grip -->
+              <path d="M-72,10 Q-80,18 -76,40 Q-72,56 -60,60 Q-46,62 -40,48 L-40,10 Z" fill="rgba(79,142,247,0.08)" stroke="rgba(79,142,247,0.3)" stroke-width="1.2"/>
+              <!-- right grip -->
+              <path d="M72,10 Q80,18 76,40 Q72,56 60,60 Q46,62 40,48 L40,10 Z" fill="rgba(79,142,247,0.08)" stroke="rgba(79,142,247,0.3)" stroke-width="1.2"/>
+              <!-- D-pad area -->
+              <circle cx="-42" cy="4" r="14" fill="rgba(79,142,247,0.06)" stroke="rgba(79,142,247,0.2)" stroke-width="1"/>
+              <rect x="-48" y="0" width="12" height="8" rx="1" fill="rgba(79,142,247,0.18)"/>
+              <rect x="-46" y="-6" width="8" height="12" rx="1" fill="rgba(79,142,247,0.18)"/>
+              <!-- action buttons -->
+              <circle cx="44" cy="4" r="14" fill="rgba(79,142,247,0.06)" stroke="rgba(79,142,247,0.2)" stroke-width="1"/>
+              <!-- ✕ -->
+              <text x="37" y="-2" font-family="Inter" font-size="9" fill="rgba(79,142,247,0.9)" font-weight="700">✕</text>
+              <!-- ○ -->
+              <circle cx="50" cy="2" r="3.5" fill="none" stroke="rgba(220,90,90,0.8)" stroke-width="1.2"/>
+              <!-- △ -->
+              <text x="42" y="14" font-family="Inter" font-size="8" fill="rgba(100,200,120,0.8)" font-weight="700">△</text>
+              <!-- □ -->
+              <rect x="33" y="6" width="7" height="7" rx="1" fill="none" stroke="rgba(180,140,255,0.8)" stroke-width="1.2"/>
+              <!-- PS logo centre -->
+              <circle cx="0" cy="6" r="9" fill="rgba(79,142,247,0.12)" stroke="rgba(79,142,247,0.4)" stroke-width="1.5"/>
+              <text x="0" y="10" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="rgba(79,142,247,0.9)">PS</text>
+              <!-- touchpad -->
+              <rect x="-18" y="-4" width="36" height="22" rx="4" fill="rgba(79,142,247,0.06)" stroke="rgba(79,142,247,0.2)" stroke-width="1"/>
+              <!-- L1/R1 bumpers -->
+              <rect x="-72" y="-12" width="28" height="10" rx="5" fill="rgba(79,142,247,0.12)" stroke="rgba(79,142,247,0.3)" stroke-width="1"/>
+              <text x="-58" y="-4" text-anchor="middle" font-family="Inter" font-size="7" fill="rgba(79,142,247,0.7)">L1</text>
+              <rect x="44" y="-12" width="28" height="10" rx="5" fill="rgba(79,142,247,0.12)" stroke="rgba(79,142,247,0.3)" stroke-width="1"/>
+              <text x="58" y="-4" text-anchor="middle" font-family="Inter" font-size="7" fill="rgba(79,142,247,0.7)">R1</text>
+            </g>
+            <!-- label -->
+            <text x="110" y="256" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="3" fill="rgba(79,142,247,0.4)" text-transform="uppercase">PLAYSTATION</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indian Graphic Novels -->
+    <div class="hobby-card hobby-card--novel reveal reveal-delay-1">
+      <div class="hobby-bar"></div>
+      <div class="hobby-inner">
+        <div class="hobby-text-col">
+          <div>
+            <div class="hobby-eyebrow">📚 Reading</div>
+            <div class="hobby-title">Indian Graphic<em> Novels</em></div>
+            <div class="hobby-desc">A passionate reader of Indian graphic novels — from the mythological epics of Amar Chitra Katha to modern indie Indian comics. Drawn to the way Indian storytelling blends philosophy, mythology, and visual art into narratives that resonate across generations.</div>
+          </div>
+          <div class="hobby-tags">
+            <span class="hobby-tag">Amar Chitra Katha</span>
+            <span class="hobby-tag">Indian Comics</span>
+            <span class="hobby-tag">Mythology</span>
+            <span class="hobby-tag">Visual Stories</span>
+          </div>
+        </div>
+        <div class="hobby-visual-col">
+          <svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="novelGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#9f5cf7" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="220" height="280" fill="url(#novelGlow)"/>
+            <!-- Stack of 3 books -->
+            <!-- Bottom book -->
+            <g transform="translate(40,190)">
+              <rect width="140" height="22" rx="3" fill="rgba(168,85,247,0.12)" stroke="rgba(192,132,252,0.35)" stroke-width="1.2"/>
+              <rect width="12" height="22" rx="2" fill="rgba(168,85,247,0.25)" stroke="rgba(192,132,252,0.4)" stroke-width="1"/>
+              <text x="22" y="15" font-family="JetBrains Mono" font-size="8" fill="rgba(192,132,252,0.55)" letter-spacing="1">MAHABHARAT</text>
+            </g>
+            <!-- Middle book -->
+            <g transform="translate(44,162)">
+              <rect width="132" height="22" rx="3" fill="rgba(124,58,237,0.15)" stroke="rgba(192,132,252,0.3)" stroke-width="1.2"/>
+              <rect width="12" height="22" rx="2" fill="rgba(124,58,237,0.3)" stroke="rgba(192,132,252,0.4)" stroke-width="1"/>
+              <text x="22" y="15" font-family="JetBrains Mono" font-size="8" fill="rgba(192,132,252,0.55)" letter-spacing="1">RAMAYANA</text>
+            </g>
+            <!-- Top/main book — open -->
+            <g transform="translate(30,60)">
+              <!-- left page -->
+              <path d="M80,0 Q40,-4 14,10 L14,108 Q40,96 80,100 Z" fill="rgba(168,85,247,0.1)" stroke="rgba(192,132,252,0.4)" stroke-width="1.2"/>
+              <!-- right page -->
+              <path d="M80,0 Q120,-4 146,10 L146,108 Q120,96 80,100 Z" fill="rgba(124,58,237,0.1)" stroke="rgba(192,132,252,0.35)" stroke-width="1.2"/>
+              <!-- spine crease -->
+              <line x1="80" y1="0" x2="80" y2="100" stroke="rgba(192,132,252,0.5)" stroke-width="1.5"/>
+              <!-- left page art — stylised lotus / chakra -->
+              <circle cx="46" cy="50" r="22" fill="none" stroke="rgba(192,132,252,0.25)" stroke-width="1"/>
+              <circle cx="46" cy="50" r="12" fill="none" stroke="rgba(192,132,252,0.35)" stroke-width="1"/>
+              <circle cx="46" cy="50" r="4" fill="rgba(192,132,252,0.3)"/>
+              <!-- spokes -->
+              <line x1="46" y1="28" x2="46" y2="72" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>
+              <line x1="24" y1="50" x2="68" y2="50" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>
+              <line x1="30" y1="34" x2="62" y2="66" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>
+              <line x1="62" y1="34" x2="30" y2="66" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>
+              <!-- right page lines (text simulation) -->
+              <line x1="92" y1="20" x2="138" y2="20" stroke="rgba(192,132,252,0.2)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="92" y1="32" x2="134" y2="32" stroke="rgba(192,132,252,0.15)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="92" y1="44" x2="136" y2="44" stroke="rgba(192,132,252,0.15)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="92" y1="56" x2="130" y2="56" stroke="rgba(192,132,252,0.15)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="92" y1="68" x2="138" y2="68" stroke="rgba(192,132,252,0.15)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="92" y1="80" x2="128" y2="80" stroke="rgba(192,132,252,0.12)" stroke-width="1" stroke-dasharray="3,2"/>
+              <!-- title on left page top -->
+              <text x="46" y="12" text-anchor="middle" font-family="Playfair Display" font-size="7" font-style="italic" fill="rgba(192,132,252,0.6)">Amar Chitra</text>
+            </g>
+            <!-- label -->
+            <text x="110" y="256" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="3" fill="rgba(192,132,252,0.4)">GRAPHIC NOVELS</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    Nitin Gupta
+    <span>Director — Technical · Comviva</span>
+  </div>
+  <div class="footer-connect">
+    <p>Let's Connect</p>
+    <a href="mailto:nitinsameer@gmail.com" class="footer-email">nitinsameer@gmail.com</a>
+    <div style="margin-top:20px;">
+      <a href="https://www.linkedin.com/in/nitin-gupta1886/" target="_blank" rel="noopener" class="btn-linkedin">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 2024 Nitin Gupta<br>
+    All rights reserved<br>
+    <span style="color:var(--gold);opacity:0.6">Gurugram, India</span>
+  </div>
+</footer>
+
+<script>
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // NAV DOTS
+  const sections = ['hero','about','philosophy','skills','ai-skills','experience','achievements','projects','kinbloom','community','techview'];
+  const dots = document.querySelectorAll('.nav-dot');
+  const dotObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        const idx = sections.indexOf(id);
+        dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) dotObserver.observe(el);
+  });
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      document.getElementById(sections[i])?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+</script>
+</body>
+</html>
